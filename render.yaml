@@ -4,12 +4,10 @@ services:
     runtime: python
     region: singapore
     plan: free
-    buildCommand: pip install -r requirements.txt && python webapp/fetch_upstream.py
+    buildCommand: pip install -r requirements.txt
     startCommand: python webapp/app.py
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
-      - key: SOUNDDROP_PUBLIC
-        value: "true"
