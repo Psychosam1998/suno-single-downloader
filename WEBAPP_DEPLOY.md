@@ -2,25 +2,37 @@
 
 The SoundDrop website is in `webapp/`. It runs the Python downloader backend and the music-poster web UI from one Render web service.
 
-## Deploy
+## Repository
 
-1. Connect this GitHub repository to Render.
-2. Choose **New → Blueprint** and select this repository.
-3. Render reads `render.yaml`, installs the existing root `requirements.txt`, fetches the pinned helper into `webapp/suno_dl.py`, and starts `webapp/app.py`.
-4. Use the `onrender.com` address displayed by Render.
+The app has been added to the existing public repository:
+https://github.com/Psychosam1998/suno-single-downloader
 
-GitHub Pages cannot run this Python backend; Render hosts the dynamic web service.
+## Deploy to Render
 
-## Local run
+1. In Render, create a new **Blueprint** connected to this repository.
+2. Render reads the root `render.yaml`.
+3. The build installs the root `requirements.txt`; the start command runs `python webapp/app.py`.
+4. Use the `onrender.com` address displayed on the Render service dashboard.
 
-On Windows, run `webapp/Start_SoundDrop_Website.bat`. It fetches the pinned helper when missing and opens `http://127.0.0.1:8765`.
+GitHub Pages cannot run this Python backend; Render hosts the dynamic web service. A working public downloader URL is available only after the Render service is deployed.
+
+## Run locally
+
+On Windows, double-click `webapp/Start_SoundDrop_Website.bat`. Or from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python webapp/app.py
+```
+
+Open `http://127.0.0.1:8765`.
 
 ## Notes
 
 - No Suno password, cookies, or session token are requested.
-- Supports public `/s/`, `/song/`, and `/hook/` URLs.
+- Supports public `/s/` and `/song/` URLs.
 - M4A works without FFmpeg. MP3 needs FFmpeg on the host.
 - Render's free service may sleep when idle.
-- Rate limits and temporary-file cleanup are enabled. This is a personal-use project, not hardened for large public traffic.
+- Rate limits and temporary-file cleanup are enabled. This is intended for small-scale personal use, not hardened for large public traffic.
 - Use only tracks you created or are authorized to download. Public availability does not itself grant redistribution rights.
-- The helper is fetched from zarigata/sudodownloader at pinned MIT-licensed commit `6c12e8d51b198e79014429c912441ad82fb90681`; see `webapp/THIRD_PARTY_NOTICES.md`.
+- The downloader engine is the existing repository-level `suno_single_dl.py`; no second copy is downloaded.
