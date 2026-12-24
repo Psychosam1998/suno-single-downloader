@@ -130,3 +130,33 @@ No credentials, cookies, or login sessions are used.
 - Original playlist downloader: [`zarigata/sudodownloader`](https://github.com/zarigata/sudodownloader) by **zarigata**
 - Single-song downloader (`suno_single_dl.py`) and updated documentation: modified for this repository
 - Licensed under the [MIT License](LICENSE). Use only for public tracks you own or are authorized to download.
+
+
+---
+
+## SoundDrop Web App
+
+The repository now includes a browser-based single-song downloader in `webapp/`, using the same public-link downloader logic as `suno_single_dl.py`.
+
+### Run locally
+
+Install the existing requirements once, then run:
+
+```bash
+python -m pip install -r requirements.txt
+python webapp/app.py
+```
+
+Open `http://127.0.0.1:8765`.
+
+### Deploy as a public website
+
+The root `render.yaml` is a Render Blueprint. Connect this repository to Render and create a Blueprint deployment. Render runs `webapp/app.py` and serves the UI and API from one URL. GitHub Pages alone cannot run the Python download backend.
+
+- The website accepts public Suno `/s/` and `/song/` links.
+- No Suno password, cookies, or session token are requested.
+- M4A is available without FFmpeg; MP3 requires FFmpeg on the host.
+- The free Render service may sleep when idle.
+- Basic per-IP throttling is included; this is intended for personal/small-scale use, not high-traffic public service.
+
+The SoundDrop UI is in `webapp/templates/` and `webapp/static/`. See [webapp/README.md](webapp/README.md) for details.
