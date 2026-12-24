@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<title>SoundDrop — Save That Sound</title>
+<meta name="description" content="A playful public-link Suno music downloader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css"></head>
+<body><div class="noise"></div>
+<nav><a class="brand" href="#"><b>♫</b> SOUND<span>DROP</span><small>PUBLIC BETA</small></a><div class="nav"><a href="#how">HOW IT WORKS</a><a href="#about">ABOUT</a><i>● OPEN TO EVERYONE</i></div></nav>
+<main>
+<section class="hero">
+<div class="kicker">✳ &nbsp; THE LITTLE TOOL FOR BIG SOUND &nbsp; ✳</div>
+<h1>SAVE THAT<br><em>SOUND.</em></h1>
+<p class="sub">One public Suno link. Your track. Ready to roll.</p>
+<div class="sticker vinyl"><div class="grooves"><b>SIDE<br>A</b></div><small>DROP THE NEEDLE</small></div>
+<div class="sticker eq"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>TURN IT UP</b></div>
+<div class="sticker tape"><strong>♫</strong><b>NO SKIPS<br>JUST HITS</b></div>
+<div class="card">
+<div class="card-top"><b>ONE LINK. ONE TRACK. DONE.</b><span>PUBLIC LINKS ONLY</span></div>
+<p>Paste a public Suno song URL. We'll find the track and get it ready to save.</p>
+<form id="form"><label class="sr" for="url">Suno song URL</label><div class="url"><b>↗</b><input id="url" type="url" placeholder="https://suno.com/song/your-track-link" required><button id="paste" type="button">PASTE</button></div><button class="find" id="find">FIND MY TRACK ↓</button></form>
+<div class="formats"><div><button class="format active" data-format="m4a">M4A</button><button class="format" data-format="mp3">MP3</button></div><span>NO LOGIN / NO TOKEN</span></div>
+<div id="status" role="status"></div>
+<div id="result" hidden><hr><div class="track"><img id="cover" alt="" hidden><div class="cover-fallback" id="fallback">♫</div><div class="meta"><small>TRACK FOUND</small><h2 id="title"></h2><p id="artist"></p><small id="duration"></small></div><b class="tick">✓</b></div><button class="download" id="download">DOWNLOAD M4A ⇩</button></div>
+<footer>Only public, downloadable tracks. Use music you own or have permission to download.</footer>
+</div>
+<div class="stamp"><b>GOOD MUSIC SHOULD TRAVEL.</b><small>SOUND DROP · PUBLIC SUNO TRACK TOOL</small></div>
+</section>
+<section class="steps" id="how"><div><b>01</b> PASTE A LINK</div>✳<div><b>02</b> CHECK THE TRACK</div>✳<div><b>03</b> SAVE YOUR AUDIO</div></section>
+<section class="about" id="about"><div><small>THE FINE PRINT, BUT MAKE IT FUN</small><h2>KEEP THE MUSIC.<br><em>RESPECT THE MAKER.</em></h2></div><p>SoundDrop works with publicly accessible Suno song links. No password, account cookies, or session token. Public availability does not automatically grant redistribution or commercial-use rights. SoundDrop is independent and not affiliated with Suno.</p></section>
+</main><script src="/static/app.js" defer></script></body></html>
