@@ -1,0 +1,30 @@
+name: SoundDrop checks
+
+on:
+  push:
+    paths:
+      - "webapp/**"
+      - "suno_single_dl.py"
+      - "requirements.txt"
+      - ".github/workflows/sounddrop-check.yml"
+  pull_request:
+    paths:
+      - "webapp/**"
+      - "suno_single_dl.py"
+      - "requirements.txt"
+      - ".github/workflows/sounddrop-check.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile Python files
+        run: python -m py_compile suno_single_dl.py webapp/app.py
+      - name: Run SoundDrop tests
+        run: python -m unittest discover -s webapp/tests -v
